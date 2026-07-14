@@ -1,0 +1,11 @@
+{
+  "_comment": "Настрой один раз под своего клиента/бренд — все карточки будут в едином стиле. render_card.py выведет из этих 4 цветов полную палитру (тени, рамки, приглушённый текст, контраст). Шрифты берутся с Google Fonts.",
+  "brand_name": "AromaHome",
+  "primary": "#6C4AB6",
+  "accent": "#F5A623",
+  "bg": "#FFFFFF",
+  "text": "#1B1F27",
+  "heading_font": "Montserrat",
+  "body_font": "Inter",
+  "logo": null
+}
