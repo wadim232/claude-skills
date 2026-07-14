@@ -3,786 +3,627 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyStretch — Натяжные потолки под ключ за 1 день</title>
-  <meta name="description" content="SkyStretch — натяжные потолки под ключ: матовые, глянцевые, тканевые, парящие и теневой шов. Монтаж за 1 день, гарантия 15 лет, бесплатный замер. Рассчитайте стоимость онлайн.">
-  <!-- Google Fonts (единственные внешние стили) -->
+  <title>SkyStretch — современные натяжные потолки</title>
+  <meta name="description" content="SkyStretch — современные натяжные потолки под ключ: световые линии, теневой шов, парящие и тканевые потолки. Монтаж за 1 день, гарантия 15 лет, бесплатный замер.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* =====================================================================
-       SkyStretch — единый лендинг. Палитра из логотипа (WCAG AA проверено).
-       Все стили инлайн; внешние — только Google Fonts + GSAP (CDN).
-       ЗАМЕНА КОНТЕНТА: ищите пометки  <!-- replace: ... -->
+       SkyStretch — минималистичный лендинг (редизайн).
+       Один файл, инлайн CSS/JS. Внешние — только Onest (Google Fonts) + GSAP.
+       ЗАМЕНА КОНТЕНТА помечена комментариями  <!-- replace: ... -->
     ===================================================================== */
     :root {
-      --navy-deep:  #0E3A5F;
-      --navy-mid:   #14507E;
-      --navy-soft:  #1C6294;
-      --sky:        #2AA9E0;
-      --sky-light:  #7FD4F2;
-      --sky-glow:   rgba(42, 169, 224, 0.16);
-      --off-white:  #F5FAFE;
-      --surface:    #FFFFFF;
-      --ink:        #0B2136;
-      --muted:      rgba(11, 33, 54, 0.62);
-      --line:       rgba(11, 33, 54, 0.10);
-      --card-shadow: 0 18px 46px -22px rgba(14, 58, 95, 0.42);
-      --radius:     18px;
-      --maxw:       1180px;
-      --grad-hero:  linear-gradient(160deg, #0B2E4C 0%, #0E3A5F 42%, #14507E 100%);
-      --grad-sky:   linear-gradient(135deg, var(--navy-mid) 0%, var(--sky) 100%);
+      --paper:      #FCFBF9;   /* тёплый белый */
+      --stone:      #F1EDE6;   /* светлая тёплая панель */
+      --ink:        #16130F;   /* графитовый near-black */
+      --ink-2:      #3A352E;
+      --muted:      #6B655C;   /* тёплый серый текст */
+      --line:       rgba(22,19,15,0.13);
+      --line-soft:  rgba(22,19,15,0.07);
+      --ochre:      #C8974B;   /* акцент (иконки, линии, крупное) */
+      --ochre-text: #8A6A2E;   /* акцент для мелкого текста (контраст AA) */
+      --charcoal:   #201D19;   /* футер */
+      --maxw:       1240px;
+      --gutter:     clamp(20px, 5vw, 64px);
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
-      font-family: 'Inter', system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--off-white);
-      font-size: 17px;
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: 'Onest', system-ui, -apple-system, sans-serif;
+      font-size: 17px; line-height: 1.6; font-weight: 400;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    h1, h2, h3, .logo-word { font-family: 'Montserrat', 'Inter', sans-serif; }
-    h1, h2, h3 { line-height: 1.12; color: var(--ink); margin: 0 0 .5em; }
-    p { margin: 0 0 1em; }
-    a { color: var(--navy-mid); text-decoration: none; }
     img { max-width: 100%; display: block; }
-    .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
-    .eyebrow {
-      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .18em;
-      text-transform: uppercase; color: var(--sky); margin-bottom: 14px;
-    }
-    .section { padding: 86px 0; }
-    .section h2 { font-size: clamp(28px, 4.4vw, 46px); font-weight: 800; letter-spacing: -.5px; }
-    .section-lead { max-width: 620px; color: var(--muted); font-size: 18px; }
-    .center { text-align: center; }
-    .center .section-lead { margin-left: auto; margin-right: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+    p { margin: 0; }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre-text); }
+    .section { padding: clamp(64px, 9vw, 130px) 0; }
+    .divider { height: 1px; background: var(--line); border: 0; margin: 0; }
+    .lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 60ch; }
+    .h-xl { font-size: clamp(38px, 8.5vw, 92px); }
+    .h-lg { font-size: clamp(30px, 5.4vw, 62px); }
+    .h-md { font-size: clamp(22px, 3vw, 34px); }
+    .tabnum { font-variant-numeric: tabular-nums; }
 
     /* ---------- Buttons ---------- */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      font-weight: 600; font-size: 16px; padding: 15px 28px; border-radius: 999px;
-      border: 1.5px solid transparent; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-      min-height: 52px; line-height: 1;
-    }
-    .btn-primary { background: var(--grad-sky); color: #fff; box-shadow: 0 14px 30px -12px rgba(42,169,224,.7); }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -14px rgba(42,169,224,.8); }
-    .btn-ghost { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.4); }
-    .btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-3px); }
-    .btn-outline { background: transparent; color: var(--navy-mid); border-color: var(--sky); }
-    .btn-outline:hover { background: var(--sky); color: #fff; transform: translateY(-3px); }
+    .btn { display: inline-flex; align-items: center; gap: 12px; font-family: inherit; font-weight: 600; font-size: 16px;
+      cursor: pointer; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper);
+      padding: 17px 30px; border-radius: 3px; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+    .btn:hover { background: var(--ochre); border-color: var(--ochre); color: #fff; transform: translateY(-2px); }
+    .btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+    .btn-light:hover { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper); }
+    .icon-btn { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent;
+      display: grid; place-items: center; cursor: pointer; transition: border-color .25s, transform .25s, background .25s; flex: none; }
+    .icon-btn:hover { border-color: var(--ochre); transform: rotate(0); }
+    .icon-btn svg { width: 22px; height: 22px; }
 
-    /* ---------- Logo ---------- */
-    .logo { display: inline-flex; align-items: center; gap: 11px; }
-    .logo svg { width: 44px; height: 44px; flex: none; }
-    .logo-text { display: flex; flex-direction: column; line-height: 1; }
-    .logo-word { font-size: 21px; font-weight: 800; letter-spacing: -.3px; }
-    .logo-word b { color: var(--sky); font-weight: 800; }
-    .logo-sub { font-size: 9.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    /* ---------- Logo (нейтральный) ---------- */
+    .logo { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
+    .logo svg { width: 40px; height: 40px; flex: none; }
+    .logo .lw { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .logo .ls { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    .logo .col { display: flex; flex-direction: column; }
 
     /* ---------- Header ---------- */
-    .site-header {
-      position: fixed; inset: 0 0 auto 0; z-index: 60; padding: 14px 0;
-      transition: background .3s ease, box-shadow .3s ease, padding .3s ease;
-    }
-    .site-header.scrolled { background: rgba(255,255,255,.92); backdrop-filter: blur(12px); box-shadow: 0 6px 24px -18px rgba(11,33,54,.5); padding: 8px 0; }
-    .site-header.scrolled .logo-word { color: var(--ink); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .site-header:not(.scrolled) .logo-word { color: #fff; }
-    .site-header:not(.scrolled) .logo-sub { color: rgba(255,255,255,.7); }
-    .nav { display: flex; align-items: center; gap: 26px; }
-    .nav a { font-size: 15px; font-weight: 500; color: var(--ink); transition: color .2s; }
-    .site-header:not(.scrolled) .nav a { color: rgba(255,255,255,.9); }
-    .nav a:hover { color: var(--sky); }
-    .header-cta { display: flex; align-items: center; gap: 16px; }
-    .header-phone { font-weight: 700; font-size: 16px; white-space: nowrap; }
-    .site-header:not(.scrolled) .header-phone { color: #fff; }
-    .burger { display: none; width: 46px; height: 46px; border: none; background: transparent; cursor: pointer; padding: 10px; }
-    .burger span { display: block; height: 2.4px; background: currentColor; border-radius: 2px; margin: 5px 0; transition: transform .3s, opacity .3s; }
-    .site-header:not(.scrolled) .burger { color: #fff; }
-    .site-header.scrolled .burger { color: var(--ink); }
-    body.nav-open .burger span:nth-child(1) { transform: translateY(7.4px) rotate(45deg); }
-    body.nav-open .burger span:nth-child(2) { opacity: 0; }
-    body.nav-open .burger span:nth-child(3) { transform: translateY(-7.4px) rotate(-45deg); }
+    .hdr { position: fixed; inset: 0 0 auto 0; z-index: 80; padding: 20px 0; transition: background .3s, padding .3s, box-shadow .3s; }
+    .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .hdr.light .logo, .hdr.light .logo .lw { color: #fff; }
+    .hdr.light .logo .ls { color: rgba(255,255,255,.7); }
+    .hdr.light .icon-btn { border-color: rgba(255,255,255,.5); }
+    .hdr.light .icon-btn svg { stroke: #fff; }
+    .hdr.solid { background: var(--paper); padding: 12px 0; box-shadow: 0 1px 0 var(--line); }
+    .hdr .icon-btn svg { stroke: var(--ink); }
+    .hdr-phone { font-weight: 600; font-size: 16px; white-space: nowrap; }
+    .hdr.light .hdr-phone { color: #fff; }
+    .hdr-right { display: flex; align-items: center; gap: 22px; }
+    /* overlay menu */
+    .menu { position: fixed; inset: 0; z-index: 90; background: var(--paper); transform: translateY(-100%);
+      transition: transform .5s cubic-bezier(.7,0,.2,1); display: flex; flex-direction: column; padding: 30px var(--gutter); }
+    body.menu-open .menu { transform: translateY(0); }
+    body.menu-open { overflow: hidden; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; }
+    .menu-nav { margin: auto 0; display: flex; flex-direction: column; gap: 6px; }
+    .menu-nav a { font-size: clamp(30px, 7vw, 66px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      padding: 6px 0; width: max-content; transition: color .2s, padding-left .25s; }
+    .menu-nav a:hover { color: var(--ochre); padding-left: 14px; }
+    .menu-nav a .n { font-size: 14px; font-weight: 600; color: var(--ochre-text); vertical-align: super; margin-right: 12px; letter-spacing: 0; }
+    .menu-foot { display: flex; gap: 28px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+    .menu-foot a:hover { color: var(--ochre); }
+
+    /* ---------- Photo placeholders (замените на реальные фото) ---------- */
+    .ph { position: relative; overflow: hidden; background: linear-gradient(150deg,#edeeee 0%,#dcdedf 55%,#cfd2d3 100%); }
+    .ph::before, .ph::after { content: ""; position: absolute; pointer-events: none; }
+    .ph-line::before { top: -10%; left: 34%; width: 3px; height: 130%; transform: rotate(22deg);
+      background: linear-gradient(#fff, rgba(255,255,255,.15)); box-shadow: 0 0 26px 7px rgba(255,255,255,.9); }
+    .ph-cross::before { top: -10%; left: 40%; width: 2.5px; height: 130%; transform: rotate(30deg);
+      background: #fff; box-shadow: 0 0 22px 6px rgba(255,255,255,.9); }
+    .ph-cross::after { top: 30%; left: -10%; width: 130%; height: 2.5px; transform: rotate(-14deg);
+      background: #fff; box-shadow: 0 0 22px 6px rgba(255,255,255,.85); }
+    .ph-spots::before { inset: 0; background-image:
+      radial-gradient(circle 5px at 28% 34%, #fff 40%, transparent 60%),
+      radial-gradient(circle 5px at 52% 30%, #fff 40%, transparent 60%),
+      radial-gradient(circle 5px at 76% 36%, #fff 40%, transparent 60%),
+      radial-gradient(circle 5px at 40% 66%, #fff 40%, transparent 60%),
+      radial-gradient(circle 5px at 64% 70%, #fff 40%, transparent 60%);
+      filter: drop-shadow(0 0 8px rgba(255,255,255,.8)); }
+    .ph-perimeter::before { inset: 16%; border-radius: 6px; border: 3px solid rgba(255,255,255,.95);
+      box-shadow: 0 0 30px 6px rgba(255,255,255,.55), inset 0 0 24px 4px rgba(255,255,255,.4); }
+    .ph-dark { background: linear-gradient(150deg,#20242c 0%,#12151b 100%); }
+    .ph-stars::before { inset: 0; background-image:
+      radial-gradient(circle 1.6px at 20% 24%, #fff, transparent), radial-gradient(circle 1.4px at 44% 40%, #fff, transparent),
+      radial-gradient(circle 2px at 66% 22%, #fff, transparent), radial-gradient(circle 1.4px at 80% 54%, #fff, transparent),
+      radial-gradient(circle 1.6px at 32% 66%, #fff, transparent), radial-gradient(circle 1.3px at 56% 76%, #fff, transparent),
+      radial-gradient(circle 1.8px at 88% 34%, #fff, transparent), radial-gradient(circle 1.3px at 12% 52%, #fff, transparent); }
+    .ph-glossy { background: linear-gradient(160deg,#c9d3da 0%,#e8eef2 45%,#aeb9c1 100%); }
 
     /* ---------- Hero ---------- */
-    .hero {
-      position: relative; min-height: 100vh; display: flex; align-items: center;
-      background: var(--grad-hero); color: #fff; overflow: hidden; padding: 120px 0 70px;
-    }
-    .hero-glow { position: absolute; top: 8%; left: 50%; width: 620px; height: 620px; transform: translateX(-50%);
-      background: radial-gradient(circle, var(--sky-glow) 0%, transparent 62%); pointer-events: none; }
-    .hero-shape { position: absolute; border-radius: 50%; filter: blur(6px); pointer-events: none; opacity: .5; }
-    .hero-shapes-back .s1 { width: 340px; height: 340px; top: -60px; right: -80px; background: radial-gradient(circle, rgba(127,212,242,.35), transparent 70%); }
-    .hero-shapes-back .s2 { width: 260px; height: 260px; bottom: -40px; left: -60px; background: radial-gradient(circle, rgba(42,169,224,.3), transparent 70%); }
-    .hero-shapes-mid .s3 { width: 120px; height: 120px; top: 24%; right: 14%; background: radial-gradient(circle, rgba(127,212,242,.5), transparent 68%); opacity: .7; }
-    .hero-shapes-mid .s4 { width: 80px; height: 80px; bottom: 22%; left: 12%; background: radial-gradient(circle, rgba(127,212,242,.5), transparent 68%); opacity: .7; }
-    .hero-inner { position: relative; z-index: 3; max-width: 760px; }
-    .hero h1 { font-size: clamp(34px, 6vw, 66px); font-weight: 800; letter-spacing: -1.2px; color: #fff; margin-bottom: 20px; }
-    .hero h1 .accent { background: linear-gradient(120deg, var(--sky-light), var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero .subtitle { font-size: clamp(17px, 2.2vw, 21px); color: rgba(245,250,254,.86); max-width: 600px; margin-bottom: 32px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 46px; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 34px; }
-    .trust-item .num { font-family: 'Montserrat', sans-serif; font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; color: #fff; }
-    .trust-item .lbl { font-size: 14px; color: rgba(245,250,254,.72); }
-    .scroll-down { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3; color: rgba(255,255,255,.7); }
-    .scroll-down svg { width: 26px; height: 26px; animation: bounce 2s ease-in-out infinite; }
-    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end;
+      color: #fff; overflow: hidden; }
+    .hero .ph { position: absolute; inset: 0; z-index: 0; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(16,16,18,.55) 0%, rgba(16,16,18,.15) 30%, rgba(16,16,18,.1) 55%, rgba(16,16,18,.72) 100%); }
+    .hero-in { position: relative; z-index: 2; padding-bottom: clamp(48px, 7vw, 96px); padding-top: 140px; }
+    .hero .eyebrow { color: rgba(255,255,255,.85); }
+    .hero h1 { color: #fff; margin: 20px 0 30px; max-width: 15ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-scroll { position: absolute; right: var(--gutter); bottom: clamp(48px,7vw,96px); z-index: 2; display: flex; align-items: center; gap: 10px;
+      font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+    .hero-scroll svg { width: 18px; height: 18px; stroke: #fff; animation: nudge 1.8s ease-in-out infinite; }
+    @keyframes nudge { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(6px);} }
 
-    /* ---------- Feature cards (преимущества) ---------- */
-    .features { background: var(--off-white); }
-    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-    .feature-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px 26px; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
-    }
-    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--card-shadow); border-color: rgba(42,169,224,.4); }
-    .feature-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(42,169,224,.1); margin-bottom: 18px; }
-    .feature-ic svg { width: 26px; height: 26px; stroke: var(--sky); fill: none; stroke-width: 1.8; }
-    .feature-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+    /* ---------- Stats ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px,3vw,40px); }
+    .stat .num { font-size: clamp(34px, 5vw, 58px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .stat .lbl { color: var(--muted); font-size: 15px; margin-top: 12px; max-width: 22ch; }
+    .stat .num .u { color: var(--ochre); }
 
-    /* ---------- Типы потолков ---------- */
-    .types { background: linear-gradient(180deg, #fff 0%, var(--off-white) 100%); }
-    .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-    .type-card { border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px -22px rgba(11,33,54,.4); transition: transform .3s ease, box-shadow .3s ease; }
-    .type-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow); }
-    .type-thumb { height: 168px; position: relative; display: grid; place-items: center; }
-    .type-thumb .fixture { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255,255,255,.6) 40%, transparent 72%); box-shadow: 0 0 40px 12px rgba(255,255,255,.5); }
-    .type-body { padding: 20px 22px 24px; }
-    .type-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .type-body p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
-    .type-price { font-weight: 700; color: var(--navy-mid); font-size: 15px; }
-    .type-price span { color: var(--muted); font-weight: 500; font-size: 13px; }
+    /* ---------- Section head ---------- */
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(32px,5vw,60px); }
+    .sec-head .eyebrow { display: block; margin-bottom: 18px; }
 
-    /* ---------- Галерея ---------- */
-    .gallery { background: var(--navy-deep); color: #fff; }
-    .gallery h2 { color: #fff; }
-    .gallery .section-lead { color: rgba(245,250,254,.72); }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 34px; }
-    .filter-btn { border: 1.4px solid rgba(255,255,255,.25); background: transparent; color: rgba(255,255,255,.85); padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all .2s; }
-    .filter-btn:hover { border-color: var(--sky); }
-    .filter-btn.active { background: var(--sky); border-color: var(--sky); color: #fff; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .g-item { border-radius: 14px; overflow: hidden; aspect-ratio: 4/3; position: relative; }
-    .g-item .scene { width: 100%; height: 100%; }
-    .g-item .g-tag { position: absolute; left: 12px; bottom: 12px; background: rgba(11,33,54,.62); backdrop-filter: blur(4px); color: #fff; font-size: 12.5px; padding: 5px 12px; border-radius: 999px; }
-    .g-item.hide { display: none; }
+    /* ---------- Carousel (виды / проекты) ---------- */
+    .rail { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
+      margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter);
+      scrollbar-width: none; }
+    .rail::-webkit-scrollbar { display: none; }
+    .card { scroll-snap-align: start; flex: 0 0 clamp(280px, 40vw, 440px); }
+    .card .thumb { position: relative; aspect-ratio: 4/5; border-radius: 4px; }
+    .card .thumb .icon-btn { position: absolute; top: 16px; right: 16px; background: rgba(252,251,249,.9); }
+    .card .thumb .icon-btn svg { stroke: var(--ochre); }
+    .card .ct { padding: 22px 4px 0; }
+    .card .ct h3 { font-size: 22px; font-weight: 700; }
+    .card .ct p { color: var(--muted); font-size: 15px; margin-top: 10px; }
+    .card .ct .price { color: var(--ochre-text); font-weight: 600; margin-top: 12px; display: inline-block; }
+    .rail-hint { color: var(--muted); font-size: 14px; margin-top: 18px; display: flex; align-items: center; gap: 8px; }
 
-    /* ---------- До / после ---------- */
-    .ba-wrap { max-width: 820px; margin: 46px auto 0; }
-    .ba {
-      position: relative; aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden;
-      user-select: none; touch-action: none; box-shadow: 0 24px 60px -30px rgba(0,0,0,.6);
-    }
-    .ba .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .ba .after { clip-path: inset(0 0 0 50%); }
-    .ba .ba-label { position: absolute; top: 14px; font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: rgba(11,33,54,.6); color: #fff; z-index: 4; }
-    .ba .ba-label.l { left: 14px; } .ba .ba-label.r { right: 14px; }
-    .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; transform: translateX(-50%); z-index: 5; }
-    .ba-handle { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); z-index: 6; display: grid; place-items: center; cursor: ew-resize; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-    .ba-handle svg { width: 22px; height: 22px; stroke: var(--navy-mid); fill: none; stroke-width: 2; }
-    .ba-hint { text-align: center; color: rgba(245,250,254,.6); font-size: 13.5px; margin-top: 14px; }
+    /* ---------- Projects ---------- */
+    .proj .thumb { aspect-ratio: 1/1; }
+    .proj .ct .meta { color: var(--ochre-text); font-weight: 600; font-size: 15px; margin-top: 12px; }
+    .proj .specs { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14.5px; }
+    .proj .specs div { display: flex; gap: 8px; padding: 3px 0; color: var(--muted); }
+    .proj .specs b { color: var(--ink); font-weight: 600; min-width: 84px; }
 
-    /* ---------- Калькулятор ---------- */
-    .calc { background: var(--off-white); }
-    .calc-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; margin-top: 44px; align-items: stretch; }
-    .calc-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--card-shadow); }
-    .field { margin-bottom: 22px; }
-    .field label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 9px; }
-    .field .row { display: flex; align-items: center; gap: 14px; }
-    input[type="range"] { flex: 1; accent-color: var(--sky); height: 6px; }
-    .area-val { min-width: 78px; text-align: right; font-weight: 700; color: var(--navy-mid); }
-    select, input[type="text"], input[type="tel"] {
-      width: 100%; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px;
-      font-family: inherit; font-size: 15.5px; color: var(--ink); background: #fff; transition: border-color .2s;
-    }
-    select:focus, input:focus { outline: none; border-color: var(--sky); }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip { position: relative; }
-    .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-    .chip span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 999px; font-size: 14.5px; cursor: pointer; transition: all .2s; }
-    .chip input:checked + span { border-color: var(--sky); background: rgba(42,169,224,.09); color: var(--navy-mid); font-weight: 600; }
-    .lights-count { display: flex; align-items: center; gap: 12px; }
-    .step-btn { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 20px; cursor: pointer; color: var(--navy-mid); }
-    .step-btn:hover { border-color: var(--sky); }
-    .lights-num { min-width: 34px; text-align: center; font-weight: 700; font-size: 17px; }
-    .calc-result {
-      background: var(--grad-hero); color: #fff; border-radius: var(--radius); padding: 32px 30px;
-      display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden;
-    }
-    .calc-result::after { content: ""; position: absolute; top: -40px; right: -40px; width: 220px; height: 220px; background: radial-gradient(circle, var(--sky-glow), transparent 68%); }
-    .calc-result .rl { position: relative; z-index: 2; }
-    .calc-result .cap { font-size: 14px; color: rgba(245,250,254,.75); }
-    .calc-price { font-family: 'Montserrat', sans-serif; font-size: clamp(30px, 4.6vw, 44px); font-weight: 800; margin: 8px 0 6px; }
-    .calc-note { font-size: 13px; color: rgba(245,250,254,.66); margin-bottom: 22px; }
-    .calc-breakdown { border-top: 1px solid rgba(255,255,255,.16); padding-top: 16px; margin-bottom: 22px; font-size: 14px; }
-    .calc-breakdown div { display: flex; justify-content: space-between; padding: 4px 0; color: rgba(245,250,254,.85); }
+    /* ---------- Calculator ---------- */
+    .calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(30px,5vw,70px); align-items: start; }
+    .field { margin-bottom: 30px; }
+    .field > label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+    .field .val { color: var(--ochre-text); font-weight: 700; }
+    input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2px; background: var(--line); outline: none; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); cursor: pointer; transition: background .2s; }
+    input[type=range]::-webkit-slider-thumb:hover { background: var(--ochre); }
+    input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
+    .segmented { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+    .segmented label { flex: 1; min-width: max-content; }
+    .segmented input { position: absolute; opacity: 0; pointer-events: none; }
+    .segmented span { display: block; text-align: center; padding: 13px 18px; font-size: 15px; cursor: pointer; border-right: 1px solid var(--line); transition: background .2s, color .2s; }
+    .segmented label:last-child span { border-right: 0; }
+    .segmented input:checked + span { background: var(--ink); color: var(--paper); }
+    .selectline { position: relative; }
+    select { -webkit-appearance: none; appearance: none; width: 100%; font-family: inherit; font-size: 17px; color: var(--ink);
+      background: transparent; border: 0; border-bottom: 1.5px solid var(--ink); padding: 12px 28px 12px 0; cursor: pointer; }
+    .selectline::after { content: ""; position: absolute; right: 4px; top: 50%; width: 9px; height: 9px; border-right: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+    .counter { display: flex; align-items: center; gap: 18px; }
+    .counter button { width: 46px; height: 46px; border: 1.5px solid var(--line); background: transparent; border-radius: 50%; font-size: 22px; cursor: pointer; color: var(--ink); transition: border-color .2s; }
+    .counter button:hover { border-color: var(--ochre); }
+    .counter .cv { font-size: 20px; font-weight: 700; min-width: 30px; text-align: center; }
+    .checks { display: flex; flex-direction: column; gap: 4px; }
+    .check { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+    .check input { position: absolute; opacity: 0; }
+    .check .box { width: 22px; height: 22px; border: 1.5px solid var(--line); border-radius: 3px; display: grid; place-items: center; flex: none; transition: border-color .2s, background .2s; }
+    .check .box svg { width: 14px; height: 14px; stroke: #fff; opacity: 0; }
+    .check input:checked + .box { background: var(--ochre); border-color: var(--ochre); }
+    .check input:checked + .box svg { opacity: 1; }
+    .check .cx { flex: 1; } .check .cp { color: var(--muted); font-size: 14px; }
+    .result { background: var(--ink); color: var(--paper); border-radius: 4px; padding: clamp(28px,4vw,44px); position: sticky; top: 90px; }
+    .result .cap { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+    .result .price { font-size: clamp(32px,5vw,52px); font-weight: 800; letter-spacing: -0.03em; margin: 14px 0 8px; }
+    .result .disc { font-size: 13px; color: rgba(255,255,255,.55); margin-bottom: 26px; }
+    .result .brk { border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; margin-bottom: 26px; font-size: 14.5px; display: flex; flex-direction: column; gap: 8px; }
+    .result .brk div { display: flex; justify-content: space-between; color: rgba(255,255,255,.85); gap: 12px; }
+    .result .btn { width: 100%; justify-content: center; }
 
-    /* ---------- Этапы ---------- */
-    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
-    .step-item { position: relative; padding: 28px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .step-n { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 800; color: rgba(42,169,224,.22); line-height: 1; margin-bottom: 12px; }
-    .step-item h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .step-item p { color: var(--muted); font-size: 14.5px; margin: 0; }
+    /* ---------- Steps ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .step { padding: 34px 26px 34px 0; border-right: 1px solid var(--line); }
+    .step:last-child { border-right: 0; }
+    .step .sn { font-size: 15px; font-weight: 700; color: var(--ochre-text); letter-spacing: .1em; }
+    .step h3 { font-size: 21px; font-weight: 700; margin: 16px 0 10px; }
+    .step p { color: var(--muted); font-size: 15px; }
 
-    /* ---------- Отзывы ---------- */
-    .reviews { background: linear-gradient(180deg, var(--off-white), #fff); }
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
-    .review-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: 0 10px 30px -24px rgba(11,33,54,.4); }
-    .stars { color: #F5A623; font-size: 16px; letter-spacing: 2px; margin-bottom: 12px; }
-    .review-card p { font-size: 15.5px; color: var(--ink); }
-    .review-who { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
-    .review-av { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-sky); display: grid; place-items: center; color: #fff; font-weight: 700; }
-    .review-who .nm { font-weight: 600; font-size: 15px; }
-    .review-who .loc { font-size: 13px; color: var(--muted); }
+    /* ---------- Reviews ---------- */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px,3vw,34px); }
+    .rev { border-top: 2px solid var(--ink); padding-top: 22px; }
+    .rev .stars { color: var(--ochre); letter-spacing: 3px; font-size: 15px; }
+    .rev p { margin: 16px 0 22px; font-size: 16px; }
+    .rev .who { color: var(--muted); font-size: 14.5px; }
+    .rev .who b { color: var(--ink); font-weight: 600; display: block; font-size: 16px; }
 
     /* ---------- FAQ ---------- */
-    .faq-list { max-width: 800px; margin: 40px auto 0; }
-    .faq-item { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; background: var(--surface); overflow: hidden; }
-    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 22px; font-size: 16.5px; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: inherit; }
-    .faq-q .ic { flex: none; width: 24px; height: 24px; transition: transform .3s; }
-    .faq-item.open .faq-q .ic { transform: rotate(45deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
-    .faq-a p { padding: 0 22px 20px; color: var(--muted); font-size: 15.5px; margin: 0; }
+    .faq { border-top: 1px solid var(--line); }
+    .qa { border-bottom: 1px solid var(--line); }
+    .qa button { width: 100%; background: none; border: 0; font-family: inherit; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: clamp(22px,3vw,34px) 0; color: var(--ink); }
+    .qa .qt { font-size: clamp(18px,2.4vw,24px); font-weight: 700; letter-spacing: -0.01em; }
+    .qa .pm { flex: none; width: 26px; height: 26px; position: relative; }
+    .qa .pm::before, .qa .pm::after { content: ""; position: absolute; background: var(--ochre); transition: transform .3s; }
+    .qa .pm::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+    .qa .pm::after { left: 50%; top: 0; height: 100%; width: 2px; transform: translateX(-50%); }
+    .qa.open .pm::after { transform: translateX(-50%) scaleY(0); }
+    .qa .ans { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .qa .ans p { color: var(--muted); font-size: 16px; padding-bottom: clamp(22px,3vw,32px); max-width: 70ch; }
 
-    /* ---------- Closing CTA + форма ---------- */
-    .closing-cta { background: var(--grad-hero); color: #fff; position: relative; overflow: hidden; }
-    .closing-cta .cta-glow { position: absolute; bottom: -120px; left: 50%; transform: translateX(-50%); width: 640px; height: 380px; background: radial-gradient(circle, var(--sky-glow), transparent 66%); }
-    .cta-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .cta-grid h2 { color: #fff; font-size: clamp(28px, 4.2vw, 44px); }
-    .cta-grid .section-lead { color: rgba(245,250,254,.82); }
-    .cta-bullets { list-style: none; padding: 0; margin: 22px 0 0; }
-    .cta-bullets li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; color: rgba(245,250,254,.9); font-size: 15.5px; }
-    .cta-bullets svg { flex: none; width: 22px; height: 22px; stroke: var(--sky-light); fill: none; stroke-width: 2; margin-top: 1px; }
-    .lead-form { background: #fff; border-radius: var(--radius); padding: 30px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.5); }
-    .lead-form h3 { color: var(--ink); font-size: 22px; margin-bottom: 6px; }
-    .lead-form .fp { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
-    .lead-form .err { color: #D64545; font-size: 13px; margin-top: 6px; display: none; }
-    .lead-form .field.invalid input { border-color: #D64545; }
-    .lead-form .field.invalid .err { display: block; }
-    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
-    .consent input { margin-top: 3px; accent-color: var(--sky); }
-    .form-success { display: none; text-align: center; padding: 20px 0; }
-    .form-success.show { display: block; }
-    .form-success .ok-ic { width: 64px; height: 64px; border-radius: 50%; background: rgba(42,169,224,.12); display: grid; place-items: center; margin: 0 auto 16px; }
-    .form-success .ok-ic svg { width: 32px; height: 32px; stroke: var(--sky); fill: none; stroke-width: 2.4; }
+    /* ---------- Closing CTA / form ---------- */
+    .closing-cta { background: var(--stone); }
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px,6vw,90px); align-items: center; }
+    .cta-grid h2 { max-width: 14ch; }
+    .cta-grid .lead { margin-top: 22px; }
+    .lead-form { display: flex; flex-direction: column; }
+    .lead-form .in { position: relative; margin-bottom: 6px; }
+    .lead-form input[type=text], .lead-form input[type=tel] { width: 100%; font-family: inherit; font-size: 18px; color: var(--ink);
+      background: transparent; border: 0; border-bottom: 1.5px solid var(--ink); padding: 18px 0 14px; }
+    .lead-form input::placeholder { color: var(--muted); }
+    .lead-form input:focus { outline: none; border-color: var(--ochre); }
+    .lead-form .err { color: #B4462F; font-size: 13px; min-height: 18px; margin-bottom: 12px; opacity: 0; transition: opacity .2s; }
+    .lead-form .in.bad input { border-color: #B4462F; }
+    .lead-form .in.bad + .err { opacity: 1; }
+    .agree { color: var(--muted); font-size: 13.5px; margin: 20px 0 24px; }
+    .agree a { color: var(--ochre-text); text-decoration: underline; text-underline-offset: 3px; }
+    .form-ok { display: none; }
+    .form-ok.show { display: block; }
+    .form-ok .big { font-size: clamp(24px,3vw,32px); font-weight: 800; letter-spacing: -0.02em; }
+    .form-ok p { color: var(--muted); margin-top: 10px; }
 
     /* ---------- Footer ---------- */
-    .footer { background: #08243B; color: rgba(245,250,254,.7); padding: 58px 0 26px; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; }
-    .footer h4 { color: #fff; font-size: 15px; margin-bottom: 16px; font-family: 'Inter', sans-serif; }
-    .footer a { color: rgba(245,250,254,.7); display: block; margin-bottom: 9px; font-size: 14.5px; }
-    .footer a:hover { color: var(--sky-light); }
-    .footer .logo-word { color: #fff; }
-    .footer .logo-sub { color: rgba(245,250,254,.55); }
-    .footer-note { font-size: 14px; margin-top: 16px; max-width: 260px; }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .footer { background: var(--charcoal); color: rgba(255,255,255,.66); padding: clamp(56px,7vw,88px) 0 30px; }
+    .footer .logo, .footer .logo .lw { color: #fff; }
+    .footer .logo .ls { color: rgba(255,255,255,.5); }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 36px; }
+    .foot-note { max-width: 30ch; margin-top: 18px; font-size: 15px; }
+    .foot h4 { color: rgba(255,255,255,.5); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; margin: 0 0 18px; }
+    .foot a { display: block; color: rgba(255,255,255,.8); margin-bottom: 11px; font-size: 15px; width: max-content; }
+    .foot a:hover { color: var(--ochre); }
+    .socials { display: flex; gap: 12px; margin-top: 20px; }
+    .socials a { width: 46px; height: 46px; border: 1.5px solid rgba(255,255,255,.25); border-radius: 50%; display: grid; place-items: center; margin: 0; }
+    .socials a:hover { border-color: var(--ochre); }
+    .socials svg { width: 20px; height: 20px; fill: #fff; }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: clamp(40px,5vw,64px); padding-top: 24px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgba(255,255,255,.5); }
 
-    /* ---------- Floating buttons ---------- */
-    .fab-stack { position: fixed; right: 18px; bottom: 18px; z-index: 70; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
-    .fab { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 12px 30px -8px rgba(0,0,0,.4); cursor: pointer; border: none; }
-    .fab svg { width: 26px; height: 26px; }
-    .fab-wa { background: #25D366; }
-    .fab-call { background: var(--grad-sky); }
-    .fab-top { background: #fff; border: 1px solid var(--line); opacity: 0; pointer-events: none; transition: opacity .3s; }
-    .fab-top.show { opacity: 1; pointer-events: auto; }
-    .fab-top svg { stroke: var(--navy-mid); fill: none; stroke-width: 2.2; }
+    /* ---------- Floating call ---------- */
+    .fab { position: fixed; right: 18px; bottom: 18px; z-index: 70; width: 58px; height: 58px; border-radius: 50%;
+      background: var(--ink); color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -10px rgba(0,0,0,.5); transition: background .25s; }
+    .fab:hover { background: var(--ochre); }
+    .fab svg { width: 24px; height: 24px; fill: #fff; }
 
-    /* ---------- Reveal (для GSAP fallback) ---------- */
-    .reveal { opacity: 1; }
+    .reveal { will-change: transform, opacity; }
 
-    /* =================== Responsive =================== */
+    /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
-      .nav, .header-phone { display: none; }
-      .burger { display: block; }
-      .site-header .nav {
-        position: fixed; inset: 0 0 auto 0; top: 0; flex-direction: column; align-items: flex-start;
-        background: #fff; padding: 92px 26px 30px; gap: 4px; transform: translateY(-105%);
-        transition: transform .35s ease; box-shadow: 0 20px 40px -20px rgba(0,0,0,.4); height: auto;
-      }
-      body.nav-open .site-header .nav { display: flex; transform: translateY(0); }
-      body.nav-open { overflow: hidden; }
-      .nav a { color: var(--ink) !important; font-size: 18px; padding: 12px 0; width: 100%; border-bottom: 1px solid var(--line); }
-      .features-grid, .types-grid, .gallery-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
-      .steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .calc-grid, .cta-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .section { padding: 64px 0; }
+      .hdr-phone { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); row-gap: 34px; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .result { position: relative; top: 0; }
+      .cta-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step { border-bottom: 1px solid var(--line); }
+      .step:nth-child(even) { border-right: 0; }
+      .rev-grid { grid-template-columns: 1fr; gap: 0; }
+      .rev { border-top: 1px solid var(--line); padding: 22px 0; }
+      .rev:first-child { border-top: 2px solid var(--ink); }
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 30px 24px; }
     }
     @media (max-width: 580px) {
       body { font-size: 16px; }
-      .features-grid, .types-grid, .gallery-grid, .reviews-grid, .steps-grid, .footer-grid { grid-template-columns: 1fr; }
-      .hero { padding: 108px 0 64px; min-height: auto; }
-      .hero-actions { flex-direction: column; align-items: stretch; }
-      .hero-actions .btn { width: 100%; }
-      .trust-row { gap: 22px; }
-      .trust-item { flex: 1 1 40%; }
-      .calc-form, .calc-result, .lead-form { padding: 24px 20px; }
-      .filter-row { gap: 8px; }
-      .filter-btn { padding: 8px 14px; font-size: 13px; }
-      .footer-bottom { flex-direction: column; }
-      .fab { width: 52px; height: 52px; }
-      .section { padding: 54px 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step { border-right: 0; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .hero-scroll { display: none; }
+      .btn { width: 100%; justify-content: center; }
+      .hero-actions { width: 100%; }
+      .sec-head .btn { width: auto; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto; }
-      .scroll-down svg { animation: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===================== HEADER ===================== -->
-  <header class="site-header" id="header">
-    <div class="container header-inner">
-      <a href="#top" class="logo" aria-label="SkyStretch — на главную">
-        <!-- inline SVG реконструкция логотипа: потолок + волна + светильник -->
-        <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#0E3A5F"/><stop offset="1" stop-color="#2AA9E0"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="50" cy="58" rx="40" ry="15" fill="none" stroke="url(#lg)" stroke-width="3"/>
-          <path d="M20 52 Q50 22 80 52 Q50 40 20 52 Z" fill="url(#lg)"/>
-          <circle cx="50" cy="56" r="5.4" fill="#fff"/>
-          <circle cx="50" cy="56" r="9" fill="#fff" opacity="0.35"/>
+  <!-- ===== HEADER ===== -->
+  <header class="hdr light" id="hdr">
+    <div class="wrap hdr-in">
+      <a href="#top" class="logo" aria-label="SkyStretch">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="50" cy="58" rx="40" ry="15" fill="none" stroke="currentColor" stroke-width="3.4"/>
+          <path d="M20 52 Q50 22 80 52 Q50 40 20 52 Z" fill="currentColor"/>
+          <circle cx="50" cy="56" r="5" fill="#C8974B"/>
         </svg>
-        <span class="logo-text">
-          <span class="logo-word">Sky<b>Stretch</b></span>
-          <span class="logo-sub">натяжные потолки</span>
-        </span>
+        <span class="col"><span class="lw">SkyStretch</span><span class="ls">натяжные потолки</span></span>
       </a>
-      <nav class="nav" id="nav">
-        <a href="#features">Преимущества</a>
-        <a href="#types">Виды</a>
-        <a href="#gallery">Галерея</a>
-        <a href="#calc">Калькулятор</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contact">Контакты</a>
-      </nav>
-      <div class="header-cta">
-        <!-- replace: реальный телефон -->
-        <a href="tel:+78001234567" class="header-phone">+7 800 123-45-67</a>
-        <a href="#contact" class="btn btn-primary" style="padding:11px 20px;min-height:44px;">Замер бесплатно</a>
-        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
-          <span></span><span></span><span></span>
+      <div class="hdr-right">
+        <a href="tel:+78001234567" class="hdr-phone">+7 800 123-45-67<!-- replace: телефон --></a>
+        <button class="icon-btn" id="menuOpen" aria-label="Открыть меню">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ===================== HERO ===================== -->
+  <!-- ===== FULLSCREEN MENU ===== -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-top">
+      <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="40" ry="15" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M20 52 Q50 22 80 52 Q50 40 20 52 Z" fill="currentColor"/><circle cx="50" cy="56" r="5" fill="#C8974B"/></svg><span class="col"><span class="lw">SkyStretch</span><span class="ls">натяжные потолки</span></span></span>
+      <button class="icon-btn" id="menuClose" aria-label="Закрыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16130F" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="menu-nav">
+      <a href="#types"><span class="n">01</span>Виды потолков</a>
+      <a href="#projects"><span class="n">02</span>Готовые проекты</a>
+      <a href="#calc"><span class="n">03</span>Калькулятор</a>
+      <a href="#reviews"><span class="n">04</span>Отзывы</a>
+      <a href="#faq"><span class="n">05</span>Вопросы</a>
+      <a href="#contact"><span class="n">06</span>Контакты</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="tel:+78001234567">+7 800 123-45-67</a>
+      <a href="https://wa.me/78001234567">WhatsApp</a>
+      <a href="mailto:info@skystretch.ru">info@skystretch.ru</a>
+      <span>Москва и область<!-- replace: город --></span>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
   <section class="hero" id="top">
-    <div class="hero-glow"></div>
-    <div class="hero-shapes-back"><div class="hero-shape s1"></div><div class="hero-shape s2"></div></div>
-    <div class="hero-shapes-mid"><div class="hero-shape s3"></div><div class="hero-shape s4"></div></div>
-    <div class="container hero-inner">
-      <span class="eyebrow">Монтаж «под ключ» за 1 день</span>
-      <h1>Натяжные потолки, которые <span class="accent">преображают дом</span></h1>
-      <p class="subtitle">SkyStretch — идеально ровные бесшовные потолки с сертифицированных полотен. Замер, изготовление и монтаж без пыли и грязи. Гарантия 15 лет.</p>
+    <div class="ph ph-line" aria-hidden="true"><!-- replace: фото потолка (background-image) --></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow">Москва и московская область<!-- replace: регион --></span>
+      <h1 class="h-xl">Современные натяжные потолки</h1>
       <div class="hero-actions">
-        <a href="#calc" class="btn btn-primary">Рассчитать стоимость</a>
-        <a href="#contact" class="btn btn-ghost">Бесплатный замер</a>
-      </div>
-      <div class="trust-row">
-        <div class="trust-item"><div class="num">10&nbsp;лет</div><div class="lbl">на рынке<!-- replace --></div></div>
-        <div class="trust-item"><div class="num">4200+</div><div class="lbl">м² смонтировано<!-- replace --></div></div>
-        <div class="trust-item"><div class="num">15&nbsp;лет</div><div class="lbl">гарантия<!-- replace --></div></div>
-        <div class="trust-item"><div class="num">4.9★</div><div class="lbl">рейтинг отзывов<!-- replace --></div></div>
+        <a href="#contact" class="btn btn-light">Записаться на замер</a>
+        <a href="#calc" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.6)">Рассчитать стоимость</a>
       </div>
     </div>
-    <a href="#features" class="scroll-down" aria-label="Листать вниз">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    <a href="#gen" class="hero-scroll">Листайте вниз
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
     </a>
   </section>
 
-  <!-- ===================== ПРЕИМУЩЕСТВА (features) ===================== -->
-  <section class="section features" id="features">
-    <div class="container center">
-      <span class="eyebrow">Почему SkyStretch</span>
-      <h2>Всё для идеального потолка</h2>
-      <p class="section-lead">Мы отвечаем за результат на каждом этапе — от замера до последнего светильника.</p>
-      <div class="features-grid">
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></div>
-          <h3>Монтаж за 1 день</h3>
-          <p>Устанавливаем потолок в квартире за несколько часов — без переезда мебели надолго.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3>Гарантия 15 лет</h3>
-          <p>Официальная гарантия на полотно и монтаж. Гарантийный сервис без лишних вопросов.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
-          <h3>Сертифицированные полотна</h3>
-          <p>Экологичные плёнки и тканевые полотна с гигиеническими сертификатами. Без запаха.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-          <h3>Честная цена</h3>
-          <p>Фиксируем стоимость в договоре после замера. Никаких доплат «по факту».</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-          <h3>Бесшовные полотна</h3>
-          <p>Ширина до 5 м — ровная поверхность без спаек даже в больших комнатах.</p>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-ic"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg></div>
-          <h3>Чистый монтаж</h3>
-          <p>Работаем аккуратно и убираем за собой. Ваш ремонт остаётся нетронутым.</p>
-        </div>
+  <!-- ===== STATS ===== -->
+  <section class="section" style="padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><div class="num tabnum">10 <span class="u">лет</span></div><div class="lbl">работы в сфере натяжных потолков<!-- replace --></div></div>
+        <div class="stat reveal"><div class="num tabnum">4200 <span class="u">м²</span></div><div class="lbl">смонтировано на объектах<!-- replace --></div></div>
+        <div class="stat reveal"><div class="num tabnum">15 <span class="u">лет</span></div><div class="lbl">гарантии на работу и материал<!-- replace --></div></div>
+        <div class="stat reveal"><div class="num tabnum">1 <span class="u">день</span></div><div class="lbl">на монтаж стандартной комнаты<!-- replace --></div></div>
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== ВИДЫ ПОТОЛКОВ ===================== -->
-  <section class="section types" id="types">
-    <div class="container center">
-      <span class="eyebrow">Каталог решений</span>
-      <h2>Виды натяжных потолков</h2>
-      <p class="section-lead">Подберём фактуру и конструкцию под ваш интерьер и бюджет.</p>
-      <div class="types-grid">
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#1C6294,#2AA9E0)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Матовые</h3><p>Классика без бликов — выглядит как идеально ровная штукатурка.</p><div class="type-price">от 550&nbsp;₽ <span>/ м²<!-- replace: цена --></span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#0E3A5F,#1C6294)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Глянцевые</h3><p>Зеркальный блеск, визуально поднимает потолок и добавляет света.</p><div class="type-price">от 750&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#14507E,#7FD4F2)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Сатиновые</h3><p>Мягкое перламутровое сияние — золотая середина между матом и глянцем.</p><div class="type-price">от 650&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#2C3E50,#4A6572)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Тканевые</h3><p>Дышащие полотна Descor/Clipso, широкая палитра, монтаж без нагрева.</p><div class="type-price">от 1200&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#0B2E4C,#2AA9E0)"><div class="fixture" style="box-shadow:0 0 60px 20px rgba(127,212,242,.6)"></div></div>
-          <div class="type-body"><h3>Парящие с подсветкой</h3><p>Светодиодная лента по периметру — эффект парящего в воздухе потолка.</p><div class="type-price">от 1500&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#1A1A2E,#16213E)"><div class="fixture" style="width:30px;height:30px"></div></div>
-          <div class="type-body"><h3>Теневой шов</h3><p>Аккуратный зазор по периметру вместо плинтуса — трендовый минимализм.</p><div class="type-price">от 1500&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#203A43,#2C5364)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Многоуровневые</h3><p>Сложные формы, короба и переходы для зонирования пространства.</p><div class="type-price">от 1800&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:linear-gradient(135deg,#134E5E,#71B280)"><div class="fixture"></div></div>
-          <div class="type-body"><h3>Фотопечать</h3><p>Любое изображение на потолке — от неба до авторского паттерна.</p><div class="type-price">от 1900&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
-        <div class="type-card reveal">
-          <div class="type-thumb" style="background:radial-gradient(circle at 40% 40%,#12203A,#0B1120)"><div class="fixture" style="width:4px;height:4px;box-shadow:14px -8px 0 0 #fff,-18px 10px 0 -1px #fff,22px 14px 0 -1.5px #fff,-24px -12px 0 -1px #fff"></div></div>
-          <div class="type-body"><h3>Звёздное небо</h3><p>Оптоволокно и подсветка создают эффект настоящего ночного неба.</p><div class="type-price">от 2400&nbsp;₽ <span>/ м²</span></div></div>
-        </div>
+  <!-- ===== ВИДЫ / НОВОГО ПОКОЛЕНИЯ (features) ===== -->
+  <section class="section features" id="gen">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow">Что мы делаем</span><h2 class="h-lg" id="types">Натяжные потолки<br>нового поколения</h2></div>
+        <a href="#contact" class="btn btn-outline">Обсудить проект</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="rail">
+        <article class="card reveal">
+          <div class="thumb ph ph-line"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Световые линии</h3><p>Современное световое решение как для основного, так и для декоративного освещения.</p><span class="price">от 1500 ₽/м²<!-- replace --></span></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-perimeter"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Теневой шов EUROKRAAB</h3><p>Аккуратный зазор по периметру вместо плинтуса — чистый минимализм без багета.</p><span class="price">от 1500 ₽/м²</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-cross"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Парящие потолки</h3><p>Светодиодная лента по периметру создаёт эффект парящего в воздухе полотна.</p><span class="price">от 1500 ₽/м²</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-glossy"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Глянцевые и сатиновые</h3><p>Зеркальный или мягкий перламутровый блеск — визуально поднимает потолок.</p><span class="price">от 750 ₽/м²</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-stars ph-dark"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Звёздное небо</h3><p>Оптоволокно и подсветка создают эффект настоящего ночного неба над головой.</p><span class="price">от 2400 ₽/м²</span></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-spots"><button class="icon-btn" aria-label="Подробнее"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></button></div>
+          <div class="ct"><h3>Матовые и тканевые</h3><p>Классика без бликов и дышащие тканевые полотна с монтажом без нагрева.</p><span class="price">от 550 ₽/м²</span></div>
+        </article>
+      </div>
+      <div class="rail-hint">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8974B" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        Листайте вбок, чтобы посмотреть все решения
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== ГАЛЕРЕЯ + ДО/ПОСЛЕ ===================== -->
-  <section class="section gallery" id="gallery">
-    <div class="container center">
-      <span class="eyebrow">Наши работы</span>
-      <h2>Галерея реализованных проектов</h2>
-      <p class="section-lead">Более 4000&nbsp;м² потолков в квартирах, домах и офисах.<!-- replace: реальные фото ниже --></p>
-      <div class="filter-row" role="tablist">
-        <button class="filter-btn active" data-filter="all">Все</button>
-        <button class="filter-btn" data-filter="living">Гостиные</button>
-        <button class="filter-btn" data-filter="bedroom">Спальни</button>
-        <button class="filter-btn" data-filter="kitchen">Кухни</button>
-        <button class="filter-btn" data-filter="bath">Ванные</button>
-        <button class="filter-btn" data-filter="office">Офисы</button>
-      </div>
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- replace: заменить .scene на <img src="assets/work-1.jpg" loading="lazy" alt="..."> -->
-        <div class="g-item" data-cat="living"><div class="scene" style="background:linear-gradient(150deg,#14507E,#2AA9E0)"></div><span class="g-tag">Гостиная · глянец</span></div>
-        <div class="g-item" data-cat="bedroom"><div class="scene" style="background:linear-gradient(150deg,#0E3A5F,#1C6294)"></div><span class="g-tag">Спальня · парящий</span></div>
-        <div class="g-item" data-cat="kitchen"><div class="scene" style="background:linear-gradient(150deg,#134E5E,#71B280)"></div><span class="g-tag">Кухня · матовый</span></div>
-        <div class="g-item" data-cat="bath"><div class="scene" style="background:linear-gradient(150deg,#203A43,#2C5364)"></div><span class="g-tag">Ванная · сатин</span></div>
-        <div class="g-item" data-cat="living"><div class="scene" style="background:linear-gradient(150deg,#0B2E4C,#2AA9E0)"></div><span class="g-tag">Гостиная · звёздное небо</span></div>
-        <div class="g-item" data-cat="office"><div class="scene" style="background:linear-gradient(150deg,#2C3E50,#4A6572)"></div><span class="g-tag">Офис · теневой шов</span></div>
-        <div class="g-item" data-cat="bedroom"><div class="scene" style="background:linear-gradient(150deg,#1A1A2E,#16213E)"></div><span class="g-tag">Спальня · фотопечать</span></div>
-        <div class="g-item" data-cat="kitchen"><div class="scene" style="background:linear-gradient(150deg,#1C6294,#7FD4F2)"></div><span class="g-tag">Кухня · многоуровневый</span></div>
-        <div class="g-item" data-cat="living"><div class="scene" style="background:linear-gradient(150deg,#203A43,#3a7a8c)"></div><span class="g-tag">Гостиная · матовый</span></div>
-      </div>
-
-      <div class="ba-wrap reveal">
-        <div class="ba" id="ba">
-          <!-- replace: заменить .layer на <img> с реальными фото до/после -->
-          <div class="layer before" style="background:linear-gradient(135deg,#3d4a52,#5a6b73)"></div>
-          <div class="layer after" id="baAfter" style="background:linear-gradient(135deg,#14507E,#2AA9E0)"></div>
-          <span class="ba-label l">До</span>
-          <span class="ba-label r">После</span>
-          <div class="ba-divider" id="baDivider"></div>
-          <div class="ba-handle" id="baHandle" role="slider" aria-label="Сравнение до и после" tabindex="0" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
-            <svg viewBox="0 0 24 24"><path d="M9 6l-4 6 4 6M15 6l4 6-4 6"/></svg>
-          </div>
-        </div>
-        <p class="ba-hint">Потяните ползунок, чтобы увидеть результат монтажа</p>
+  <!-- ===== ГОТОВЫЕ ПРОЕКТЫ ===== -->
+  <section class="section proj" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Портфолио</span><h2 class="h-lg">Готовые проекты</h2></div></div>
+    </div>
+    <div class="wrap">
+      <div class="rail">
+        <article class="card reveal">
+          <div class="thumb ph ph-cross"></div>
+          <div class="ct"><h3 class="h-md">Квартира в ЖК «Level на Амурской»</h3><div class="meta">Квартира · 38 м²<!-- replace --></div>
+            <div class="specs"><div><b>Полотно:</b> матовое</div><div><b>Освещение:</b> световые линии</div><div><b>Срок:</b> 1 день</div></div></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-perimeter"></div>
+          <div class="ct"><h3 class="h-md">Гостиная с парящим потолком</h3><div class="meta">Дом · 52 м²</div>
+            <div class="specs"><div><b>Полотно:</b> сатиновое</div><div><b>Освещение:</b> LED по периметру</div><div><b>Срок:</b> 1 день</div></div></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-glossy"></div>
+          <div class="ct"><h3 class="h-md">Кухня-гостиная, глянец</h3><div class="meta">Квартира · 26 м²</div>
+            <div class="specs"><div><b>Полотно:</b> глянцевое</div><div><b>Освещение:</b> точечные</div><div><b>Срок:</b> 1 день</div></div></div>
+        </article>
+        <article class="card reveal">
+          <div class="thumb ph ph-stars ph-dark"></div>
+          <div class="ct"><h3 class="h-md">Спальня «звёздное небо»</h3><div class="meta">Квартира · 18 м²</div>
+            <div class="specs"><div><b>Полотно:</b> тканевое</div><div><b>Освещение:</b> оптоволокно</div><div><b>Срок:</b> 2 дня</div></div></div>
+        </article>
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== КАЛЬКУЛЯТОР ===================== -->
-  <section class="section calc" id="calc">
-    <div class="container center">
-      <span class="eyebrow">Онлайн-расчёт</span>
-      <h2>Калькулятор стоимости</h2>
-      <p class="section-lead">Прикиньте бюджет за минуту. Цена пересчитывается сразу.<!-- replace: тарифы задаются в PRICES в скрипте --></p>
-    </div>
-    <div class="container">
+  <!-- ===== КАЛЬКУЛЯТОР ===== -->
+  <section class="section" id="calc">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Онлайн-расчёт</span><h2 class="h-lg">Калькулятор стоимости</h2></div></div>
       <div class="calc-grid">
-        <form class="calc-form" id="calcForm" onsubmit="return false;">
+        <form onsubmit="return false" id="calcForm">
           <div class="field">
-            <label for="area">Площадь потолка: <span class="area-val"><span id="areaOut">25</span> м²</span></label>
-            <div class="row">
-              <input type="range" id="area" min="5" max="200" step="1" value="25" aria-label="Площадь в м²">
-            </div>
+            <label for="area">Площадь потолка <span class="val"><span id="areaOut">25</span> м²</span></label>
+            <input type="range" id="area" min="5" max="200" step="1" value="25" aria-label="Площадь в м²">
           </div>
           <div class="field">
-            <label for="ceilType">Тип полотна</label>
-            <select id="ceilType">
-              <option value="550">Матовый — 550 ₽/м²</option>
-              <option value="650">Сатиновый — 650 ₽/м²</option>
-              <option value="750" selected>Глянцевый — 750 ₽/м²</option>
-              <option value="1200">Тканевый — 1200 ₽/м²</option>
-              <option value="1500">Парящий / теневой шов — 1500 ₽/м²</option>
-              <option value="1900">Фотопечать — 1900 ₽/м²</option>
-            </select>
+            <label>Тип полотна</label>
+            <div class="selectline">
+              <select id="ceilType">
+                <option value="550">Матовый — от 550 ₽/м²</option>
+                <option value="650">Сатиновый — от 650 ₽/м²</option>
+                <option value="750" selected>Глянцевый — от 750 ₽/м²</option>
+                <option value="1200">Тканевый — от 1200 ₽/м²</option>
+                <option value="1500">Парящий / теневой шов — от 1500 ₽/м²</option>
+                <option value="1900">Фотопечать — от 1900 ₽/м²</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label>Количество уровней</label>
-            <div class="chip-row" id="levels">
-              <label class="chip"><input type="radio" name="levels" value="1" checked><span>1 уровень</span></label>
-              <label class="chip"><input type="radio" name="levels" value="1.6"><span>2 уровня (+60%)</span></label>
+            <div class="segmented" id="levels">
+              <label><input type="radio" name="lvl" value="1" checked><span>1 уровень</span></label>
+              <label><input type="radio" name="lvl" value="1.6"><span>2 уровня (+60%)</span></label>
             </div>
           </div>
           <div class="field">
-            <label for="lights">Точечные светильники: <span class="area-val" style="min-width:34px"><span id="lightsOut">4</span> шт</span></label>
-            <div class="lights-count">
-              <button type="button" class="step-btn" data-step="-1" aria-label="Меньше">−</button>
-              <span class="lights-num" id="lightsNum">4</span>
-              <button type="button" class="step-btn" data-step="1" aria-label="Больше">+</button>
-              <span style="color:var(--muted);font-size:13.5px;margin-left:6px">500 ₽/шт</span>
-            </div>
+            <label>Точечные светильники <span class="val" style="color:var(--muted);font-weight:500">500 ₽/шт</span></label>
+            <div class="counter"><button type="button" data-step="-1" aria-label="Меньше">−</button><span class="cv" id="lightsCv">4</span><button type="button" data-step="1" aria-label="Больше">+</button></div>
           </div>
           <div class="field" style="margin-bottom:0">
             <label>Дополнительно</label>
-            <div class="chip-row">
-              <label class="chip"><input type="checkbox" id="optLed"><span>LED-лента по периметру</span></label>
-              <label class="chip"><input type="checkbox" id="optChand"><span>Вывод под люстру</span></label>
-              <label class="chip"><input type="checkbox" id="optBypass"><span>Обход труб / углов</span></label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="optLed"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span><span class="cx">LED-лента по периметру</span><span class="cp">~350 ₽/м</span></label>
+              <label class="check"><input type="checkbox" id="optChand"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span><span class="cx">Вывод под люстру</span><span class="cp">800 ₽</span></label>
+              <label class="check"><input type="checkbox" id="optBypass"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M5 12l5 5L20 6"/></svg></span><span class="cx">Обход труб / сложных углов</span><span class="cp">1500 ₽</span></label>
             </div>
           </div>
         </form>
-
-        <div class="calc-result">
-          <div class="rl">
-            <div class="cap">Примерная стоимость «под ключ»</div>
-            <div class="calc-price" id="calcPrice">≈ 24 000 ₽</div>
-            <div class="calc-note">Ориентировочно. Точную цену назовём после бесплатного замера.</div>
-            <div class="calc-breakdown" id="calcBreak"></div>
-            <a href="#contact" class="btn btn-primary" id="calcToForm" style="width:100%">Отправить на точный расчёт</a>
-          </div>
-        </div>
+        <aside class="result">
+          <div class="cap">Примерно «под ключ»</div>
+          <div class="price tabnum" id="calcPrice">≈ 24 000 ₽</div>
+          <div class="disc">Ориентировочно. Точную цену назовём после бесплатного замера.</div>
+          <div class="brk" id="calcBrk"></div>
+          <a href="#contact" class="btn btn-light" id="calcSend">Отправить на точный расчёт</a>
+        </aside>
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== ЭТАПЫ ===================== -->
+  <!-- ===== ЭТАПЫ ===== -->
   <section class="section" id="steps">
-    <div class="container center">
-      <span class="eyebrow">Как мы работаем</span>
-      <h2>4 шага до нового потолка</h2>
-      <div class="steps-grid">
-        <div class="step-item reveal"><div class="step-n">01</div><h3>Заявка</h3><p>Оставляете заявку или звоните — консультируем и подбираем решение.</p></div>
-        <div class="step-item reveal"><div class="step-n">02</div><h3>Бесплатный замер</h3><p>Замерщик приезжает в удобное время, считает точную смету на месте.</p></div>
-        <div class="step-item reveal"><div class="step-n">03</div><h3>Монтаж за 1 день</h3><p>Изготавливаем полотно и устанавливаем аккуратно, без грязи.</p></div>
-        <div class="step-item reveal"><div class="step-n">04</div><h3>Гарантия</h3><p>Подписываем договор и выдаём гарантию до 15 лет на работу и материал.</p></div>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Как мы работаем</span><h2 class="h-lg">4 шага до потолка</h2></div></div>
+      <div class="steps">
+        <div class="step reveal"><div class="sn">01</div><h3>Заявка</h3><p>Оставляете заявку или звоните — консультируем и подбираем решение под интерьер.</p></div>
+        <div class="step reveal"><div class="sn">02</div><h3>Бесплатный замер</h3><p>Замерщик приезжает в удобное время и считает точную смету на месте.</p></div>
+        <div class="step reveal"><div class="sn">03</div><h3>Монтаж за 1 день</h3><p>Изготавливаем полотно и устанавливаем аккуратно, без пыли и грязи.</p></div>
+        <div class="step reveal"><div class="sn">04</div><h3>Гарантия</h3><p>Подписываем договор и выдаём гарантию до 15 лет на работу и материал.</p></div>
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== ОТЗЫВЫ ===================== -->
-  <section class="section reviews" id="reviews">
-    <div class="container center">
-      <span class="eyebrow">Отзывы клиентов</span>
-      <h2>Нам доверяют</h2>
-      <p class="section-lead">Средняя оценка 4.9 из 5 по отзывам заказчиков.<!-- replace: реальные отзывы --></p>
-      <div class="reviews-grid">
-        <div class="review-card reveal">
-          <div class="stars">★★★★★</div>
-          <p>Сделали глянцевый потолок в гостиной за полдня. Ровно, чисто, мастера аккуратные. Комната стала светлее!</p>
-          <div class="review-who"><div class="review-av">А</div><div><div class="nm">Анна М.</div><div class="loc">Гостиная, 22 м²</div></div></div>
-        </div>
-        <div class="review-card reveal">
-          <div class="stars">★★★★★</div>
-          <p>Заказывали парящий потолок с подсветкой. Выглядит дорого, цена оказалась ниже, чем у конкурентов. Рекомендую.</p>
-          <div class="review-who"><div class="review-av">Д</div><div><div class="nm">Дмитрий К.</div><div class="loc">Спальня, 18 м²</div></div></div>
-        </div>
-        <div class="review-card reveal">
-          <div class="stars">★★★★★</div>
-          <p>Быстро приехали на замер, всё честно посчитали, доплат не было. Потолок в ванной уже год — как новый.</p>
-          <div class="review-who"><div class="review-av">Е</div><div><div class="nm">Елена В.</div><div class="loc">Ванная, 6 м²</div></div></div>
-        </div>
+  <!-- ===== ОТЗЫВЫ ===== -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Отзывы клиентов</span><h2 class="h-lg">Нам доверяют</h2></div><div class="lead" style="max-width:22ch">Средняя оценка 4.9 из 5 по отзывам заказчиков.<!-- replace --></div></div>
+      <div class="rev-grid">
+        <div class="rev reveal"><div class="stars">★★★★★</div><p>Сделали глянцевый потолок в гостиной за полдня. Ровно, чисто, мастера аккуратные. Комната стала светлее!</p><div class="who"><b>Анна М.</b>Гостиная, 22 м²</div></div>
+        <div class="rev reveal"><div class="stars">★★★★★</div><p>Заказывали парящий потолок с подсветкой. Выглядит дорого, а цена оказалась ниже, чем у конкурентов.</p><div class="who"><b>Дмитрий К.</b>Спальня, 18 м²</div></div>
+        <div class="rev reveal"><div class="stars">★★★★★</div><p>Быстро приехали на замер, всё честно посчитали, доплат не было. Потолок в ванной уже год — как новый.</p><div class="who"><b>Елена В.</b>Ванная, 6 м²</div></div>
       </div>
     </div>
   </section>
+  <hr class="divider">
 
-  <!-- ===================== FAQ ===================== -->
+  <!-- ===== FAQ ===== -->
   <section class="section" id="faq">
-    <div class="container center">
-      <span class="eyebrow">Вопросы и ответы</span>
-      <h2>Частые вопросы</h2>
-    </div>
-    <div class="container">
-      <div class="faq-list" id="faqList">
-        <div class="faq-item">
-          <button class="faq-q">Вредны ли ПВХ-потолки для здоровья?
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2AA9E0" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="faq-a"><p>Нет. Мы используем только сертифицированные полотна, безопасные для жилых помещений. После проветривания запах отсутствует, материалы соответствуют гигиеническим нормам.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Сколько времени занимает монтаж?
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2AA9E0" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="faq-a"><p>Стандартную комнату 15–25 м² устанавливаем за 3–5 часов. Многоуровневые конструкции — до одного рабочего дня.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Можно ли ставить потолок зимой?
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2AA9E0" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="faq-a"><p>Да. Монтаж выполняется в отапливаемом помещении, поэтому сезон не имеет значения. Тканевые полотна можно ставить даже без нагрева.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Что будет с проводкой и светильниками?
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2AA9E0" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="faq-a"><p>Мы устанавливаем закладные под светильники и люстру, аккуратно выводим проводку. При необходимости поможем с разводкой света.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Как ухаживать за натяжным потолком?
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#2AA9E0" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
-          <div class="faq-a"><p>Достаточно протирать мягкой тканью с неабразивным средством. Полотно не впитывает запахи и не требует покраски.</p></div>
-        </div>
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Вопросы и ответы</span><h2 class="h-lg">FAQ</h2></div></div>
+      <div class="faq" id="faqList">
+        <div class="qa"><button aria-expanded="false"><span class="qt">Какой выбрать потолок: ПВХ или тканевый?</span><span class="pm"></span></button><div class="ans"><p>ПВХ дешевле, даёт глянец и защищает от затопления сверху. Тканевый — бесшовный до 5 м, «дышит» и монтируется без нагрева, но дороже. Под конкретную комнату подскажем на замере.</p></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="qt">Насколько опустится натяжной потолок?</span><span class="pm"></span></button><div class="ans"><p>Обычно на 3–5 см от базового потолка. Если нужны встроенные светильники или обход коммуникаций — 5–7 см. Точное значение зависит от типа освещения.</p></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="qt">Может ли световая линия заменить люстру?</span><span class="pm"></span></button><div class="ans"><p>Да. Правильно рассчитанные световые линии дают равномерный основной свет без теней и визуально делают потолок выше. Подберём мощность под площадь комнаты.</p></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="qt">Что сначала: плитка или потолок?</span><span class="pm"></span></button><div class="ans"><p>Сначала укладывают плитку и клеят обои, затем монтируют натяжной потолок — так профиль крепится к чистовой стене и стык получается аккуратным.</p></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="qt">Какие сроки монтажа?</span><span class="pm"></span></button><div class="ans"><p>Стандартную комнату 15–25 м² устанавливаем за 3–5 часов. Многоуровневые конструкции и звёздное небо — до одного-двух рабочих дней.</p></div></div>
+        <div class="qa"><button aria-expanded="false"><span class="qt">Можно ли делать потолок на балконе?</span><span class="pm"></span></button><div class="ans"><p>Да, если балкон утеплён и отапливается. Для холодных лоджий рекомендуем тканевое полотно — оно устойчивее к перепадам температуры.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CLOSING CTA + ФОРМА ===================== -->
+  <!-- ===== CLOSING CTA / ФОРМА ===== -->
   <section class="section closing-cta" id="contact">
-    <div class="cta-glow"></div>
-    <div class="container">
+    <div class="wrap">
       <div class="cta-grid">
         <div>
           <span class="eyebrow">Бесплатный замер</span>
-          <h2>Оставьте заявку — рассчитаем точную цену</h2>
-          <p class="section-lead">Замерщик приедет в удобное время, посчитает смету на месте и зафиксирует стоимость в договоре.</p>
-          <ul class="cta-bullets">
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Выезд замерщика бесплатно</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Смета без скрытых доплат</li>
-            <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Ответим в течение 15 минут</li>
-          </ul>
+          <h2 class="h-lg" style="margin-top:18px">Запишитесь на замер</h2>
+          <p class="lead">Замерщик приедет в удобное время, посчитает точную смету на месте и зафиксирует стоимость в договоре. Ответим в течение 15 минут.</p>
         </div>
         <form class="lead-form" id="leadForm" novalidate>
           <div id="formBody">
-            <h3>Заявка на замер</h3>
-            <p class="fp">Заполните форму — мы перезвоним и согласуем время.</p>
-            <div class="field" id="fName">
-              <input type="text" id="name" placeholder="Ваше имя" autocomplete="name">
-              <div class="err">Пожалуйста, укажите имя</div>
-            </div>
-            <div class="field" id="fPhone">
-              <input type="tel" id="phone" placeholder="Телефон +7 ___ ___-__-__" inputmode="tel" autocomplete="tel">
-              <div class="err">Введите корректный номер телефона</div>
-            </div>
-            <div class="field" id="fMeta">
-              <input type="text" id="meta" placeholder="Город и площадь (необязательно)">
-            </div>
-            <label class="consent"><input type="checkbox" id="consent" checked> Согласен на обработку персональных данных<!-- replace: ссылка на политику --></label>
-            <button type="submit" class="btn btn-primary" style="width:100%">Отправить заявку</button>
+            <div class="in"><input type="text" id="name" placeholder="Введите имя" autocomplete="name"></div>
+            <div class="err">Пожалуйста, укажите имя</div>
+            <div class="in"><input type="tel" id="phone" placeholder="Введите номер телефона" inputmode="tel" autocomplete="tel"></div>
+            <div class="err">Введите корректный номер телефона</div>
+            <p class="agree">Нажимая на кнопку, вы соглашаетесь с условиями <a href="#">Политики конфиденциальности</a><!-- replace: ссылка на политику ПДн --></p>
+            <button type="submit" class="btn btn-outline" style="align-self:flex-start">Записаться на замер</button>
           </div>
-          <div class="form-success" id="formSuccess">
-            <div class="ok-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <h3>Заявка отправлена!</h3>
-            <p class="fp">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+          <div class="form-ok" id="formOk">
+            <div class="big">Заявка отправлена</div>
+            <p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
           </div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="footer" id="footer">
-    <div class="container">
-      <div class="footer-grid">
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-grid">
         <div>
-          <div class="logo" style="margin-bottom:14px">
-            <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
-              <defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2AA9E0"/><stop offset="1" stop-color="#7FD4F2"/></linearGradient></defs>
-              <ellipse cx="50" cy="58" rx="40" ry="15" fill="none" stroke="url(#lgf)" stroke-width="3"/>
-              <path d="M20 52 Q50 22 80 52 Q50 40 20 52 Z" fill="url(#lgf)"/>
-              <circle cx="50" cy="56" r="5.4" fill="#fff"/>
-            </svg>
-            <span class="logo-text"><span class="logo-word">Sky<b style="color:var(--sky-light)">Stretch</b></span><span class="logo-sub">натяжные потолки</span></span>
+          <span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="58" rx="40" ry="15" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M20 52 Q50 22 80 52 Q50 40 20 52 Z" fill="currentColor"/><circle cx="50" cy="56" r="5" fill="#C8974B"/></svg><span class="col"><span class="lw">SkyStretch</span><span class="ls">натяжные потолки</span></span></span>
+          <p class="foot-note">Современные натяжные потолки под ключ: замер, изготовление и монтаж с гарантией до 15 лет.</p>
+          <div class="socials">
+            <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3.3 15.5c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.3 13.4l-4.8-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+            <a href="https://wa.me/78001234567" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg></a>
           </div>
-          <p class="footer-note">Натяжные потолки под ключ: замер, изготовление и монтаж с гарантией до 15 лет.</p>
         </div>
         <div>
-          <h4>Услуги</h4>
-          <a href="#types">Матовые потолки</a>
-          <a href="#types">Глянцевые потолки</a>
-          <a href="#types">Парящие с подсветкой</a>
-          <a href="#types">Многоуровневые</a>
-          <a href="#types">Звёздное небо</a>
+          <h4>Виды потолков</h4>
+          <a href="#types">Световые линии</a><a href="#types">Теневой шов</a><a href="#types">Парящие потолки</a><a href="#types">Звёздное небо</a><a href="#types">Матовые и тканевые</a>
         </div>
         <div>
           <h4>Компания</h4>
-          <a href="#gallery">Галерея работ</a>
-          <a href="#reviews">Отзывы</a>
-          <a href="#calc">Калькулятор</a>
-          <a href="#faq">Вопросы и ответы</a>
+          <a href="#projects">Готовые проекты</a><a href="#calc">Калькулятор</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы и ответы</a>
         </div>
         <div>
           <h4>Контакты</h4>
-          <!-- replace: реальные контакты -->
-          <a href="tel:+78001234567">+7 800 123-45-67</a>
+          <a href="tel:+78001234567">+7 800 123-45-67<!-- replace --></a>
           <a href="https://wa.me/78001234567">WhatsApp</a>
           <a href="mailto:info@skystretch.ru">info@skystretch.ru</a>
-          <p class="footer-note" style="margin-top:10px">г. Москва<!-- replace: город --> · ежедневно 9:00–21:00</p>
+          <p class="foot-note" style="margin-top:6px">Москва и область<!-- replace -->. Ежедневно 9:00–21:00</p>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 SkyStretch. Все права защищены.</span>
-        <span><a href="#" style="display:inline">Политика конфиденциальности</a><!-- replace: ссылка на политику ПДн --></span>
-      </div>
+      <div class="foot-bottom"><span>© 2026 SkyStretch. Все права защищены.</span><a href="#" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Политика конфиденциальности</a></div>
     </div>
   </footer>
 
-  <!-- ===================== FLOATING BUTTONS ===================== -->
-  <div class="fab-stack">
-    <button class="fab fab-top" id="fabTop" aria-label="Наверх">
-      <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
-    </button>
-    <!-- replace: реальные ссылки WhatsApp / телефон -->
-    <a class="fab fab-wa" href="https://wa.me/78001234567" aria-label="Написать в WhatsApp" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.5 15.3L2 22l4.8-1.5A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
-    </a>
-    <a class="fab fab-call" href="tel:+78001234567" aria-label="Позвонить">
-      <svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .5 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
-    </a>
-  </div>
+  <a class="fab" href="tel:+78001234567" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .5 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg></a>
 
-  <!-- GSAP (единственные внешние скрипты) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script>
@@ -790,215 +631,100 @@
     'use strict';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- Header scroll state ---------- */
-    var header = document.getElementById('header');
-    var fabTop = document.getElementById('fabTop');
+    /* Header state: light over hero, solid after scroll */
+    var hdr = document.getElementById('hdr');
+    var hero = document.querySelector('.hero');
     function onScroll() {
-      var y = window.scrollY;
-      header.classList.toggle('scrolled', y > 40);
-      fabTop.classList.toggle('show', y > 600);
+      var past = window.scrollY > (hero.offsetHeight - 90);
+      hdr.classList.toggle('solid', past);
+      hdr.classList.toggle('light', !past);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    fabTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
-    /* ---------- Burger / mobile nav ---------- */
-    var burger = document.getElementById('burger');
-    var nav = document.getElementById('nav');
-    function closeNav() { document.body.classList.remove('nav-open'); burger.setAttribute('aria-expanded', 'false'); }
-    burger.addEventListener('click', function () {
-      var open = document.body.classList.toggle('nav-open');
-      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeNav); });
+    /* Menu overlay */
+    var menu = document.getElementById('menu');
+    function setMenu(open) { document.body.classList.toggle('menu-open', open); menu.setAttribute('aria-hidden', open ? 'false' : 'true'); }
+    document.getElementById('menuOpen').addEventListener('click', function () { setMenu(true); });
+    document.getElementById('menuClose').addEventListener('click', function () { setMenu(false); });
+    menu.querySelectorAll('.menu-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-    /* ---------- Gallery filter ---------- */
-    var filterBtns = document.querySelectorAll('.filter-btn');
-    var items = document.querySelectorAll('#galleryGrid .g-item');
-    filterBtns.forEach(function (btn) {
+    /* FAQ */
+    document.querySelectorAll('.qa').forEach(function (qa) {
+      var btn = qa.querySelector('button'), ans = qa.querySelector('.ans');
       btn.addEventListener('click', function () {
-        filterBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var f = btn.dataset.filter;
-        items.forEach(function (it) {
-          it.classList.toggle('hide', !(f === 'all' || it.dataset.cat === f));
-        });
+        var open = qa.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        ans.style.maxHeight = open ? ans.scrollHeight + 'px' : '0';
       });
     });
 
-    /* ---------- Before / after slider (mouse + touch) ---------- */
-    var ba = document.getElementById('ba');
-    var baAfter = document.getElementById('baAfter');
-    var baDivider = document.getElementById('baDivider');
-    var baHandle = document.getElementById('baHandle');
-    var dragging = false;
-    function setBA(pct) {
-      pct = Math.max(2, Math.min(98, pct));
-      baAfter.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
-      baDivider.style.left = pct + '%';
-      baHandle.style.left = pct + '%';
-      baHandle.setAttribute('aria-valuenow', Math.round(pct));
-    }
-    function moveFromEvent(clientX) {
-      var r = ba.getBoundingClientRect();
-      setBA(((clientX - r.left) / r.width) * 100);
-    }
-    baHandle.addEventListener('pointerdown', function (e) { dragging = true; baHandle.setPointerCapture(e.pointerId); });
-    window.addEventListener('pointermove', function (e) { if (dragging) moveFromEvent(e.clientX); });
-    window.addEventListener('pointerup', function () { dragging = false; });
-    ba.addEventListener('click', function (e) { if (e.target === baHandle) return; moveFromEvent(e.clientX); });
-    baHandle.addEventListener('keydown', function (e) {
-      var cur = parseFloat(baHandle.getAttribute('aria-valuenow')) || 50;
-      if (e.key === 'ArrowLeft') { setBA(cur - 4); e.preventDefault(); }
-      if (e.key === 'ArrowRight') { setBA(cur + 4); e.preventDefault(); }
-    });
-    setBA(50);
-
-    /* ---------- Calculator ---------- */
-    var area = document.getElementById('area');
-    var areaOut = document.getElementById('areaOut');
-    var ceilType = document.getElementById('ceilType');
-    var lightsNum = document.getElementById('lightsNum');
-    var lightsOut = document.getElementById('lightsOut');
-    var optLed = document.getElementById('optLed');
-    var optChand = document.getElementById('optChand');
-    var optBypass = document.getElementById('optBypass');
-    var priceOut = document.getElementById('calcPrice');
-    var breakOut = document.getElementById('calcBreak');
+    /* Calculator */
+    var area = document.getElementById('area'), areaOut = document.getElementById('areaOut');
+    var ceilType = document.getElementById('ceilType'), lightsCv = document.getElementById('lightsCv');
+    var optLed = document.getElementById('optLed'), optChand = document.getElementById('optChand'), optBypass = document.getElementById('optBypass');
+    var priceOut = document.getElementById('calcPrice'), brkOut = document.getElementById('calcBrk');
     var lights = 4;
-
-    // ЗАМЕНА ТАРИФОВ: измените значения ниже под ваши реальные цены.
-    var RATE_LIGHT = 500;       // ₽ за точечный светильник
-    var RATE_LED = 350;         // ₽ за пог. метр LED (оценка по периметру)
-    var RATE_CHAND = 800;       // ₽ вывод под люстру
-    var RATE_BYPASS = 1500;     // ₽ обход труб/сложных углов
-    var INSTALL_MIN = 4000;     // минимальная стоимость монтажа
-
+    // ЗАМЕНА ТАРИФОВ:
+    var RATE_LIGHT = 500, RATE_LED = 350, RATE_CHAND = 800, RATE_BYPASS = 1500, INSTALL_MIN = 4000;
     function money(n) { return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
-    function levelMult() {
-      var el = document.querySelector('input[name="levels"]:checked');
-      return el ? parseFloat(el.value) : 1;
-    }
+    function levelMult() { var el = document.querySelector('input[name=lvl]:checked'); return el ? parseFloat(el.value) : 1; }
     function recalc() {
-      var a = parseInt(area.value, 10);
-      var rate = parseInt(ceilType.value, 10);
-      var mult = levelMult();
-      areaOut.textContent = a;
-      lightsOut.textContent = lights;
-      lightsNum.textContent = lights;
-
-      var canvas = a * rate * mult;
-      var lightsCost = lights * RATE_LIGHT;
-      var perimeter = Math.round(4 * Math.sqrt(a)); // грубая оценка периметра
-      var ledCost = optLed.checked ? perimeter * RATE_LED : 0;
-      var chandCost = optChand.checked ? RATE_CHAND : 0;
-      var bypassCost = optBypass.checked ? RATE_BYPASS : 0;
-
-      var subtotal = canvas + lightsCost + ledCost + chandCost + bypassCost;
-      var total = Math.max(subtotal, INSTALL_MIN);
-      var low = total * 0.92, high = total * 1.08;
-
-      priceOut.textContent = '≈ ' + money(low) + ' – ' + money(high);
-
-      var rows = [];
-      rows.push(['Полотно (' + a + ' м²' + (mult > 1 ? ', 2 уровня' : '') + ')', money(canvas)]);
-      if (lightsCost) rows.push(['Светильники (' + lights + ' шт)', money(lightsCost)]);
-      if (ledCost) rows.push(['LED-лента (~' + perimeter + ' м)', money(ledCost)]);
-      if (chandCost) rows.push(['Вывод под люстру', money(chandCost)]);
-      if (bypassCost) rows.push(['Обход труб / углов', money(bypassCost)]);
-      breakOut.innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
+      var a = parseInt(area.value, 10), rate = parseInt(ceilType.value, 10), mult = levelMult();
+      areaOut.textContent = a; lightsCv.textContent = lights;
+      var canvas = a * rate * mult, lc = lights * RATE_LIGHT, per = Math.round(4 * Math.sqrt(a));
+      var led = optLed.checked ? per * RATE_LED : 0, ch = optChand.checked ? RATE_CHAND : 0, bp = optBypass.checked ? RATE_BYPASS : 0;
+      var total = Math.max(canvas + lc + led + ch + bp, INSTALL_MIN);
+      priceOut.textContent = '≈ ' + money(total * 0.92) + ' – ' + money(total * 1.08);
+      var rows = [['Полотно (' + a + ' м²' + (mult > 1 ? ', 2 уровня' : '') + ')', money(canvas)]];
+      if (lc) rows.push(['Светильники (' + lights + ' шт)', money(lc)]);
+      if (led) rows.push(['LED-лента (~' + per + ' м)', money(led)]);
+      if (ch) rows.push(['Вывод под люстру', money(ch)]);
+      if (bp) rows.push(['Обход труб / углов', money(bp)]);
+      brkOut.innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
     }
-    area.addEventListener('input', recalc);
-    ceilType.addEventListener('change', recalc);
-    optLed.addEventListener('change', recalc);
-    optChand.addEventListener('change', recalc);
-    optBypass.addEventListener('change', recalc);
+    area.addEventListener('input', recalc); ceilType.addEventListener('change', recalc);
+    [optLed, optChand, optBypass].forEach(function (o) { o.addEventListener('change', recalc); });
     document.querySelectorAll('#levels input').forEach(function (r) { r.addEventListener('change', recalc); });
-    document.querySelectorAll('.step-btn').forEach(function (b) {
-      b.addEventListener('click', function () {
-        lights = Math.max(0, Math.min(30, lights + parseInt(b.dataset.step, 10)));
-        recalc();
-      });
+    document.querySelectorAll('.counter button').forEach(function (b) {
+      b.addEventListener('click', function () { lights = Math.max(0, Math.min(30, lights + parseInt(b.dataset.step, 10))); recalc(); });
     });
     recalc();
-
-    /* ---------- Отправить на расчёт: автозаполнение формы ---------- */
-    document.getElementById('calcToForm').addEventListener('click', function () {
-      var meta = document.getElementById('meta');
-      if (meta && !meta.value) {
-        meta.value = area.value + ' м², ' + ceilType.options[ceilType.selectedIndex].text.split(' —')[0];
-      }
+    document.getElementById('calcSend').addEventListener('click', function () {
+      var m = document.getElementById('name'); // prefill nothing sensitive; jump handled by anchor
+      void m;
     });
 
-    /* ---------- FAQ accordion ---------- */
-    document.querySelectorAll('.faq-item').forEach(function (item) {
-      var q = item.querySelector('.faq-q');
-      var a = item.querySelector('.faq-a');
-      q.addEventListener('click', function () {
-        var open = item.classList.toggle('open');
-        a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
-      });
-    });
-
-    /* ---------- Lead form validation ---------- */
+    /* Lead form */
     var leadForm = document.getElementById('leadForm');
     leadForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('name');
-      var phone = document.getElementById('phone');
+      var name = document.getElementById('name'), phone = document.getElementById('phone');
       var ok = true;
-      var digits = (phone.value.match(/\d/g) || []).length;
-      document.getElementById('fName').classList.toggle('invalid', !name.value.trim());
-      if (!name.value.trim()) ok = false;
-      var phoneBad = digits < 10;
-      document.getElementById('fPhone').classList.toggle('invalid', phoneBad);
-      if (phoneBad) ok = false;
+      var nBad = !name.value.trim(); name.closest('.in').classList.toggle('bad', nBad); if (nBad) ok = false;
+      var pBad = (phone.value.match(/\d/g) || []).length < 10; phone.closest('.in').classList.toggle('bad', pBad); if (pBad) ok = false;
       if (!ok) return;
-      // Заглушка отправки — здесь подключается реальный backend / CRM / Telegram-бот.
+      // Заглушка отправки — подключите backend / CRM / Telegram-бот здесь.
       document.getElementById('formBody').style.display = 'none';
-      document.getElementById('formSuccess').classList.add('show');
+      document.getElementById('formOk').classList.add('show');
     });
     ['name', 'phone'].forEach(function (id) {
-      document.getElementById(id).addEventListener('input', function () {
-        this.closest('.field').classList.remove('invalid');
-      });
+      document.getElementById(id).addEventListener('input', function () { this.closest('.in').classList.remove('bad'); });
     });
 
-    /* ---------- GSAP animations ---------- */
-    // FOUC-guard: сначала прячем анимируемые элементы через gsap.set()
+    /* Subtle GSAP reveals (FOUC-guarded) */
     if (window.gsap && !reduce) {
-      gsap.set(['.eyebrow', '.hero h1', '.hero .subtitle', '.hero-actions', '.trust-row'], { opacity: 0, y: 30 });
-      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.to('.hero .eyebrow', { opacity: 1, y: 0, duration: .6 })
-        .to('.hero h1', { opacity: 1, y: 0, duration: .8 }, '-=.3')
-        .to('.hero .subtitle', { opacity: 1, y: 0, duration: .6 }, '-=.5')
-        .to('.hero-actions', { opacity: 1, y: 0, duration: .5 }, '-=.3')
-        .to('.trust-row', { opacity: 1, y: 0, duration: .5 }, '-=.3');
-
-      // Mouse parallax
-      var hero = document.querySelector('.hero');
-      hero.addEventListener('mousemove', function (e) {
-        var x = (e.clientX / window.innerWidth - 0.5) * 2;
-        var y = (e.clientY / window.innerHeight - 0.5) * 2;
-        gsap.to('.hero-shapes-back', { x: x * 40, y: y * 20, duration: .8 });
-        gsap.to('.hero-shapes-mid', { x: x * 20, y: y * 10, duration: .8 });
-        gsap.to('.hero-glow', { x: x * 14, y: y * 8, duration: .8 });
-      });
-
-      // Scroll reveals
+      gsap.set('.reveal', { opacity: 0, y: 26 });
       if (window.ScrollTrigger) {
         gsap.utils.toArray('.reveal').forEach(function (el) {
-          gsap.set(el, { opacity: 0, y: 46 });
-          ScrollTrigger.create({
-            trigger: el, start: 'top 86%',
-            onEnter: function () { gsap.to(el, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' }); }
-          });
+          ScrollTrigger.create({ trigger: el, start: 'top 88%', onEnter: function () {
+            gsap.to(el, { opacity: 1, y: 0, duration: .7, ease: 'power2.out' });
+          }});
         });
-      }
+      } else { gsap.to('.reveal', { opacity: 1, y: 0 }); }
     } else {
-      // reduced-motion: показываем всё сразу
-      document.querySelectorAll('.eyebrow, .hero h1, .hero .subtitle, .hero-actions, .trust-row, .reveal')
-        .forEach(function (el) { el.style.opacity = 1; el.style.transform = 'none'; });
+      document.querySelectorAll('.reveal').forEach(function (el) { el.style.opacity = 1; });
     }
   })();
   </script>
